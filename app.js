@@ -388,19 +388,28 @@
     msgLines.push('----------------------------------');
     msgLines.push('Solicitado desde la web oficial de Albertux Barbershop.');
 
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgLines.join('\n'))}`;
+    const encodedText = encodeURIComponent(msgLines.join('\n'));
+    const whatsappUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodedText}`;
 
     selectedTime = '';
     document.getElementById('selectedTimeInput').value = '';
     renderAll();
 
-    showFeedback('¡Turno registrado! Abriendo WhatsApp (829) 689-1017 para confirmar tu cita...', 'success');
-    window.open(whatsappUrl, '_blank', 'noopener');
+    showFeedback(
+      `¡Turno registrado! Si WhatsApp no se abre solo, <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" style="color:#ffffff;font-weight:700;text-decoration:underline;">toca aquí para abrir WhatsApp (829) 689-1017</a>.`,
+      'success'
+    );
+
+    // Abrir o navegar directo evitando bloqueos de pop-up en navegadores/Vercel
+    const newTab = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    if (!newTab || newTab.closed || typeof newTab.closed === 'undefined') {
+      window.location.href = whatsappUrl;
+    }
   }
 
-  function showFeedback(text, type) {
+  function showFeedback(htmlMessage, type) {
     const el = document.getElementById('formFeedback');
-    el.textContent = text;
+    el.innerHTML = htmlMessage;
     el.className = `form-feedback ${type}`;
     el.classList.remove('hidden');
   }
