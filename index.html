@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Albertux Barbershop | Cortes Clásicos &amp; Barbería de Autor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Banner Superior de Estado -->
+  <div id="shopStatusBanner" class="status-banner is-open" role="status">
+    <span class="status-dot"></span>
+    <span id="shopStatusText">BARBERÍA ABIERTA — Atendiendo con cita previa y orden de llegada</span>
+  </div>
+
+  <!-- Cabecera con Logo, las 3 Categorías y Acceso -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" id="brandHomeLink">
+        <img src="logo.png" alt="Logo Albertux Barbershop" class="brand-logo" />
+        <div class="brand-copy">
+          <span class="brand-title">ALBERTUX</span>
+          <span class="brand-sub">BARBERSHOP</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Categorías principales">
+        <button type="button" class="nav-tab active" data-view="reservar">1. Toma tu Turno</button>
+        <button type="button" class="nav-tab" data-view="disponibles">2. Turnos Disponibles</button>
+        <button type="button" class="nav-tab" data-view="info">3. Más Información</button>
+      </nav>
+
+      <div class="header-actions">
+        <div id="userSessionBadge" class="user-badge hidden">
+          <span id="userBadgeName">Cliente</span>
+          <span id="adminBadgeTag" class="admin-tag hidden">ADMIN</span>
+          <button type="button" id="btnOpenAdminView" class="btn-ghost-gold hidden">Panel Admin</button>
+          <button type="button" id="btnLogout" class="btn-link">Salir</button>
+        </div>
+        <button type="button" id="btnOpenAuth" class="btn-outline-gold">Iniciar Sesión / Registro</button>
+      </div>
+    </div>
+
+    <!-- Barra de selección rápida de las 3 categorías (siempre visible) -->
+    <div class="category-bar">
+      <div class="container category-switcher" role="tablist">
+        <button type="button" class="cat-pill active" data-view="reservar" role="tab" aria-selected="true">
+          <span class="cat-num">01</span>
+          <div>
+            <strong>Toma tu Turno</strong>
+            <small>Agenda y envía a WhatsApp</small>
+          </div>
+        </button>
+        <button type="button" class="cat-pill" data-view="disponibles" role="tab" aria-selected="false">
+          <span class="cat-num">02</span>
+          <div>
+            <strong>Turnos Disponibles</strong>
+            <small>Consulta cupos por hora</small>
+          </div>
+        </button>
+        <button type="button" class="cat-pill" data-view="info" role="tab" aria-selected="false">
+          <span class="cat-num">03</span>
+          <div>
+            <strong>Más Información</strong>
+            <small>Servicios, ubicación y contacto</small>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR DE VISTAS EXCLUSIVAS (SOLO SE MUESTRA UNA CATEGORÍA A LA VEZ) -->
+  <main class="container main-workspace">
+
+    <!-- =========================================================
+         CATEGORÍA 1: TOMA TU TURNO (VISTA INDEPENDIENTE)
+         ========================================================= -->
+    <section id="view-reservar" class="view-section active" aria-labelledby="title-reservar">
+      <div class="mini-hero-strip">
+        <img src="logo.png" alt="Emblema Albertux Barbershop" class="mini-hero-logo" />
+        <div>
+          <span class="section-tag">CATEGORÍA 01 · RESERVA DIRECTA</span>
+          <h1 id="title-reservar">Toma tu Turno</h1>
+          <p>Elige tu servicio, selecciona una hora libre y confirma directo al WhatsApp <strong>(829) 689-1017</strong>.</p>
+        </div>
+        <div class="quota-pill">
+          Cupos disponibles hoy: <strong id="bookingQuotaDisplay">0</strong>
+        </div>
+      </div>
+
+      <div id="closedNoticeBox" class="closed-alert hidden">
+        <h3>La barbería se encuentra cerrada temporalmente</h3>
+        <p>En este momento no estamos recibiendo turnos nuevos en línea. Puedes escribirnos directamente al WhatsApp <strong>(829) 689-1017</strong> para consultar nuestra próxima apertura.</p>
+        <a href="https://wa.me/18296891017?text=Hola%20Albertux%20Barbershop,%20quisiera%20saber%20cu%C3%A1ndo%20vuelven%20a%20abrir%20para%20tomar%20un%20turno." target="_blank" rel="noopener" class="btn-primary">Escribir al WhatsApp</a>
+      </div>
+
+      <div id="bookingGridWrapper" class="booking-layout">
+        <form id="bookingForm" class="card form-card" novalidate>
+          <div class="form-row two-col">
+            <div class="field-group">
+              <label for="clientName">Nombre completo *</label>
+              <input type="text" id="clientName" name="clientName" placeholder="Ej. Carlos Méndez" required />
+            </div>
+            <div class="field-group">
+              <label for="clientPhone">Tu teléfono / WhatsApp *</label>
+              <input type="tel" id="clientPhone" name="clientPhone" placeholder="Ej. (829) 555-0192" required />
+            </div>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="field-group">
+              <label for="serviceSelect">Servicio deseado *</label>
+              <select id="serviceSelect" name="serviceSelect" required>
+                <option value="Corte Clásico / Fade - RD$500">Corte Clásico / Fade — RD$500</option>
+                <option value="Corte + Ritual de Barba - RD$750">Corte + Ritual de Barba — RD$750</option>
+                <option value="Perfilado y Afeitado de Barba - RD$350">Perfilado y Afeitado de Barba — RD$350</option>
+                <option value="Corte Niño / Escolar - RD$400">Corte Niño / Escolar — RD$400</option>
+                <option value="Servicio VIP Completo (Corte, Barba, Mascarilla) - RD$1,100">Servicio VIP Completo — RD$1,100</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="bookingDate">Fecha del turno *</label>
+              <input type="date" id="bookingDate" name="bookingDate" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="selectedTimeInput">Hora seleccionada *</label>
+            <input type="text" id="selectedTimeInput" name="selectedTimeInput" placeholder="Elige una hora en el panel derecho" readonly required />
+          </div>
+
+          <div class="field-group">
+            <label for="bookingNotes">Notas adicionales (opcional)</label>
+            <textarea id="bookingNotes" name="bookingNotes" rows="2" placeholder="Ej. Degradado bajo, diseño de líneas, barba con toalla caliente..."></textarea>
+          </div>
+
+          <div id="formFeedback" class="form-feedback hidden"></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-whatsapp">
+              <span>Pedir Turno vía WhatsApp (829) 689-1017</span>
+            </button>
+          </div>
+          <p class="form-footnote">
+            Al confirmar, el turno quedará apartado en el sistema y se abrirá WhatsApp hacia el <strong>(829) 689-1017</strong> con los datos listos para enviar.
+          </p>
+        </form>
+
+        <aside class="card slots-picker-card">
+          <div class="slots-card-head">
+            <h3>Horarios disponibles</h3>
+            <span class="hint-text">Haz clic para elegir</span>
+          </div>
+          <div id="bookingTimeGrid" class="time-slots-grid"></div>
+          <div class="legend-row">
+            <span><i class="dot free"></i> Disponible</span>
+            <span><i class="dot selected"></i> Seleccionado</span>
+            <span><i class="dot busy"></i> Ocupado</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CATEGORÍA 2: TURNOS DISPONIBLES (VISTA INDEPENDIENTE)
+         ========================================================= -->
+    <section id="view-disponibles" class="view-section" aria-labelledby="title-disponibles">
+      <div class="panel-header">
+        <div>
+          <span class="section-tag">CATEGORÍA 02 · DISPONIBILIDAD EN VIVO</span>
+          <h1 id="title-disponibles">Turnos Disponibles</h1>
+          <p>Consulta qué horarios están libres u ocupados. Al presionar <strong>"Tomar este turno"</strong> irás directo a confirmarlo.</p>
+        </div>
+        <div class="filter-controls">
+          <input type="date" id="availabilityDateFilter" aria-label="Filtrar fecha" />
+          <select id="availabilityStatusFilter" aria-label="Filtrar estado">
+            <option value="all">Todos los horarios</option>
+            <option value="free">Solo disponibles</option>
+            <option value="busy">Solo ocupados</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="summary-strip">
+        <div class="summary-box">
+          <span class="label">Estado del Local</span>
+          <strong id="availShopState">Abierto</strong>
+        </div>
+        <div class="summary-box">
+          <span class="label">Cupos Totales Configurados</span>
+          <strong id="availTotalConfigured">10</strong>
+        </div>
+        <div class="summary-box">
+          <span class="label">Turnos Libres</span>
+          <strong id="availFreeCount" class="text-gold">0</strong>
+        </div>
+        <div class="summary-box">
+          <span class="label">Turnos Reservados</span>
+          <strong id="availBookedCount">0</strong>
+        </div>
+      </div>
+
+      <div id="availabilityBoard" class="availability-board"></div>
+    </section>
+
+    <!-- =========================================================
+         CATEGORÍA 3: MÁS INFORMACIÓN (VISTA INDEPENDIENTE)
+         ========================================================= -->
+    <section id="view-info" class="view-section" aria-labelledby="title-info">
+      <div class="info-hero-banner">
+        <div class="info-hero-copy">
+          <span class="section-tag">CATEGORÍA 03 · NUESTRA BARBERÍA</span>
+          <h1 id="title-info">El ritual del buen corte, sin esperas innecesarias.</h1>
+          <p>
+            En <strong>Albertux Barbershop</strong> combinamos la barbería clásica de navaja y toalla caliente con técnicas contemporáneas de degradado y visagismo masculino.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn-primary" data-jump="reservar">Ir a Toma tu Turno</button>
+            <button type="button" class="btn-secondary" data-jump="disponibles">Ver Turnos Disponibles</button>
+          </div>
+        </div>
+        <div class="info-emblem-box">
+          <img src="logo.png" alt="Emblema oficial Albertux Barbershop" />
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <article class="card info-card">
+          <h3>Nuestra Filosofía</h3>
+          <p>
+            Cada cita cuenta con atención puntual, herramientas esterilizadas y asesoría personalizada según la forma de tu rostro y estilo.
+          </p>
+          <ul class="check-list">
+            <li>Equipos desinfectados tras cada cliente</li>
+            <li>Ambiente climatizado, música selecta y bebida de cortesía</li>
+            <li>Atención directa y confirmación rápida vía WhatsApp</li>
+          </ul>
+        </article>
+
+        <article class="card info-card">
+          <h3>Tarifario de Servicios</h3>
+          <div class="price-list">
+            <div class="price-item">
+              <div>
+                <strong>Corte Clásico / Fade</strong>
+                <span>Incluye lavado exprés y peinado con producto</span>
+              </div>
+              <span class="price-tag">RD$500</span>
+            </div>
+            <div class="price-item">
+              <div>
+                <strong>Corte + Ritual de Barba</strong>
+                <span>Corte completo, perfilado a navaja y toalla caliente</span>
+              </div>
+              <span class="price-tag">RD$750</span>
+            </div>
+            <div class="price-item">
+              <div>
+                <strong>Perfilado y Afeitado de Barba</strong>
+                <span>Vapor, aceites esenciales y bálsamo hidratante</span>
+              </div>
+              <span class="price-tag">RD$350</span>
+            </div>
+            <div class="price-item">
+              <div>
+                <strong>Servicio VIP Albertux</strong>
+                <span>Corte, barba, limpieza facial con mascarilla negra y masaje</span>
+              </div>
+              <span class="price-tag">RD$1,100</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card info-card">
+          <h3>Horarios y Contacto Directo</h3>
+          <div class="contact-details">
+            <div class="detail-row">
+              <strong>WhatsApp de Turnos:</strong>
+              <a href="https://wa.me/18296891017" target="_blank" rel="noopener">(829) 689-1017</a>
+            </div>
+            <div class="detail-row">
+              <strong>Lunes a Viernes:</strong>
+              <span>9:00 AM – 8:30 PM</span>
+            </div>
+            <div class="detail-row">
+              <strong>Sábados:</strong>
+              <span>8:30 AM – 9:00 PM</span>
+            </div>
+            <div class="detail-row">
+              <strong>Domingos:</strong>
+              <span>Previa cita por WhatsApp</span>
+            </div>
+            <div class="detail-row">
+              <strong>Ubicación:</strong>
+              <span>Santo Domingo, República Dominicana</span>
+            </div>
+          </div>
+          <a href="https://wa.me/18296891017?text=Hola%20Albertux%20Barbershop,%20tengo%20una%20consulta." target="_blank" rel="noopener" class="btn-primary full-width">
+            Contactar por WhatsApp (829) 689-1017
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VISTA EXCLUSIVA PANEL DE ADMINISTRACIÓN (Alber123)
+         ========================================================= -->
+    <section id="view-admin" class="view-section" aria-labelledby="title-admin">
+      <div class="panel-header">
+        <div>
+          <span class="section-tag">CUENTA MAESTRA · ALBER123</span>
+          <h1 id="title-admin">Control Administrativo de la Barbería</h1>
+          <p>Gestiona si la barbería está abierta o cerrada, asigna cuántos turnos disponibles hay y administra las citas.</p>
+        </div>
+        <button type="button" class="btn-secondary" data-jump="reservar">Volver a Categorías</button>
+      </div>
+
+      <div class="admin-grid">
+        <div class="card admin-card">
+          <h3>Estado de la Barbería</h3>
+          <p class="muted">Activa o desactiva la recepción de turnos en toda la página web.</p>
+          <div class="toggle-control">
+            <label class="switch">
+              <input type="checkbox" id="adminShopOpenToggle" checked />
+              <span class="slider"></span>
+            </label>
+            <span id="adminToggleLabel" class="toggle-status-text">Barbería Abierta</span>
+          </div>
+        </div>
+
+        <div class="card admin-card">
+          <h3>Asignar Turnos Disponibles</h3>
+          <p class="muted">Define cuántos cupos máximos estarán habilitados para reservar en el día.</p>
+          <div class="admin-input-row">
+            <input type="number" id="adminMaxSlotsInput" min="0" max="12" value="10" />
+            <button type="button" id="btnSaveSlotsConfig" class="btn-primary">Guardar Cupos</button>
+          </div>
+          <small id="adminSlotsSavedMsg" class="save-msg hidden">Configuración actualizada correctamente.</small>
+        </div>
+
+        <div class="card admin-card">
+          <h3>Clientes Registrados</h3>
+          <p class="muted">Cuentas creadas en el registro de sesión de la web.</p>
+          <div class="stat-big">
+            <strong id="adminRegisteredUsersCount">0</strong>
+            <span>usuarios registrados</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card admin-table-card">
+        <div class="table-header-row">
+          <h3>Turnos Agendados Recientes</h3>
+          <button type="button" id="btnClearAllBookings" class="btn-danger-outline">Liberar todos los turnos</button>
+        </div>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Cliente</th>
+                <th>Teléfono</th>
+                <th>Servicio</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="adminBookingsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de Página Compacto -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Logo Albertux Barbershop" />
+        <div>
+          <strong>ALBERTUX BARBERSHOP</strong>
+          <p>Turnos y WhatsApp oficial: <strong>(829) 689-1017</strong></p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <span>&copy; 2026 Albertux Barbershop. Todos los derechos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE INICIO DE SESIÓN Y REGISTRO DE SESIÓN -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-box">
+      <button type="button" id="btnCloseAuthModal" class="modal-close" aria-label="Cerrar ventana">&times;</button>
+
+      <div class="modal-logo-wrap">
+        <img src="logo.png" alt="Albertux Barbershop" />
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Iniciar Sesión</button>
+        <button type="button" class="auth-tab" data-auth-mode="register">Registrarse</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <h3 id="authModalTitle">Acceso a tu Cuenta</h3>
+        <div class="field-group">
+          <label for="loginUsername">Nombre de usuario</label>
+          <input type="text" id="loginUsername" placeholder="Ingresa tu usuario" required />
+        </div>
+        <div class="field-group">
+          <label for="loginPassword">Contraseña</label>
+          <input type="password" id="loginPassword" placeholder="Ingresa tu contraseña" required />
+        </div>
+        <div id="loginError" class="auth-error hidden"></div>
+        <button type="submit" class="btn-primary full-width">Entrar</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <h3>Crear Cuenta de Cliente</h3>
+        <div class="field-group">
+          <label for="regFullName">Nombre completo</label>
+          <input type="text" id="regFullName" placeholder="Ej. Luis Ramírez" required />
+        </div>
+        <div class="field-group">
+          <label for="regUsername">Nombre de usuario</label>
+          <input type="text" id="regUsername" placeholder="Elige un usuario" required />
+        </div>
+        <div class="field-group">
+          <label for="regPhone">Teléfono / WhatsApp</label>
+          <input type="tel" id="regPhone" placeholder="Ej. (829) 555-0199" required />
+        </div>
+        <div class="field-group">
+          <label for="regPassword">Contraseña</label>
+          <input type="password" id="regPassword" placeholder="Mínimo 6 caracteres" minlength="6" required />
+        </div>
+        <div id="registerError" class="auth-error hidden"></div>
+        <button type="submit" class="btn-primary full-width">Completar Registro</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
